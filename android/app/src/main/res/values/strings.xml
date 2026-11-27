@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aria</string>
+    <string name="title_activity_main">Aria</string>
+    <string name="package_name">com.aria.assistant</string>
+    <string name="custom_url_scheme">com.aria.assistant</string>
+    <string name="default_web_client_id">865645163640-9fdli28093qm68trfsb4c52i5gsl7cdp.apps.googleusercontent.com</string>
+</resources>

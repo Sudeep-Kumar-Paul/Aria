@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "865645163640",
+    "project_id": "gen-lang-client-0405702773",
+    "storage_bucket": "gen-lang-client-0405702773.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865645163640:android:6cf2937440f6edc2ff698d",
+        "android_client_info": {
+          "package_name": "com.aria.assistant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "865645163640-0r2jcec60o76oj3boikfgvjh2ctukudj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aria.assistant",
+            "certificate_hash": "786a1e344efd19b367cb9a4cc754ac151898a4ee"
+          }
+        },
+        {
+          "client_id": "865645163640-9fdli28093qm68trfsb4c52i5gsl7cdp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMOczuv10ATUhQb5kAn3fewvYIWxgrpbE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "865645163640-9fdli28093qm68trfsb4c52i5gsl7cdp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

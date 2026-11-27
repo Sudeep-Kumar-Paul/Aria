@@ -1,0 +1,27 @@
+{
+  // Emits the server as plain JavaScript for the packaged desktop app.
+  //
+  // The root tsconfig.json is `noEmit` and set up for the browser half — DOM
+  // libs, JSX, bundler resolution. This one exists purely to turn server.ts
+  // into something Electron can load without tsx, which is a devDependency and
+  // deliberately not shipped.
+  //
+  // Transpile only, no bundling. The dependencies stay as ordinary imports
+  // resolved from node_modules at runtime, which is why `open` still works:
+  // it is ESM-only, so bundling it into CommonJS is the awkward path and
+  // leaving it alone is the easy one. Output lands in dist-electron/ and is ESM
+  // because package.json declares "type": "module".
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "outDir": "dist-electron",
+    "skipLibCheck": true,
+    "strict": false,
+    "esModuleInterop": true,
+    "noEmit": false
+  },
+  "include": ["server.ts"]
+}

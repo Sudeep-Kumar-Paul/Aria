@@ -1,0 +1,44 @@
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# `build/` holds compiled output in a lot of projects, so it was ignored
+# wholesale. Here it is electron-builder's `buildResources` directory, and the
+# icon inside it is a source asset — without the exception below the icon would
+# be missing on a fresh clone and every packaged build would silently fall back
+# to the stock Electron logo.
+build/
+!build/icon.ico
+!build/icon.png
+
+# Android & Capacitor build artifacts / local config
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# Keystores, certificates, and private keys
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*serviceAccount*.json
+*service-account*.json
+*.secret
+
+# Temporary / editor files
+*.tmp
+*.bak
+*.swp
+.firebase/

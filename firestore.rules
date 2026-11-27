@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email']) &&
+             data.uid is string &&
+             data.email is string;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['userId', 'text', 'isUser', 'timestamp', 'type']) &&
+             data.userId == request.auth.uid &&
+             data.text is string &&
+             data.text.size() < 20000;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Everything Vaishu remembers lives under the account that owns it, and only
+    // that account can touch it. `userId` is the Firebase uid, which is
+    // one-to-one with the signed-in email address — so one email means exactly
+    // one memory, and no other email can read it.
+    //
+    // Rules do NOT cascade into subcollections, which is why each collection
+    // below needs its own block even though the parent already restricts to the
+    // owner. Dropping one of these blocks does not inherit the parent's rule; it
+    // denies all access to that collection.
+    //
+    // Note the create/update and delete rules are deliberately split. `write`
+    // covers all three verbs, but on a delete `request.resource` is null, so a
+    // rule of the form `allow write: … request.resource.data.userId == …` throws
+    // while evaluating and denies every delete. Written as one `write` rule, the
+    // in-app "delete my memories" button fails silently — the user believes
+    // their data is gone when it isn't. Deletes only need to prove ownership;
+    // there is no incoming payload to validate.
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /history/{msgId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidMessage(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /memories/{memId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+                                 request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId);
+      }
+
+      match /files/{fileId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+                                 request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId);
+      }
+
+      // Cross-device presence is private to the signed-in account. The desktop
+      // writes its heartbeat here and Android reads it before sending a command.
+      match /devices/{deviceId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      // Android and the desktop exchange remote-control requests here. Every
+      // command must remain stamped with the uid of the account that owns this
+      // path, preventing one account from injecting work into another.
+      match /commands/{commandId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+                                 request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

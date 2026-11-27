@@ -1,0 +1,6 @@
+{
+  "name": "Aria AI Assistant",
+  "description": "A real-time voice-to-voice AI assistant with local system control, powered by Gemini Live.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": []
+}
